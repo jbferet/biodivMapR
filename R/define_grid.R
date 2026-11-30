@@ -2,11 +2,12 @@
 #'
 #' @param raster_path character. path for raster
 #' @param cellsize numeric. size of grid cell
+#' @param output_path character. path for output grid
 #'
 #' @return list
 #' @export
 
-define_grid <- function(raster_path, cellsize){
+define_grid <- function(raster_path, cellsize, output_path = NULL){
   rast_obj <- terra::rast(raster_path)[[1]]
   mask_polygon <- terra::as.polygons(x = terra::ext(rast_obj),
                                      crs=terra::crs(rast_obj))
@@ -22,8 +23,13 @@ define_grid <- function(raster_path, cellsize){
   suppressMessages(sf::sf_use_s2(TRUE))
   aoi_grid <- aoi_grid[intersect$row.id]
   sf::st_crs(aoi_grid) <- crs_init
-  filename <- file.path(dirname(raster_path), paste0("aoi_tiles_",
-                                                     cellsize, "m.gpkg"))
+  if (is.null(output_path)){
+    filename <- file.path(dirname(raster_path), paste0("aoi_tiles_",
+                                                       cellsize, "m.gpkg"))
+  } else {
+    filename <- file.path(dirname(output_path), paste0("aoi_tiles_",
+                                                       cellsize, "m.gpkg"))
+  }
   sf::st_write(obj = aoi_grid, dsn = filename, overwrite = T,
                append = F, driver = "GPKG", quiet = T)
   nb_tiles <- length(aoi_grid)

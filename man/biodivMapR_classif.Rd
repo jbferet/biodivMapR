@@ -18,7 +18,9 @@ biodivMapR_classif(
   minsun = 0.5,
   compute_beta = TRUE,
   nb_samples_beta = 1000,
-  save_beta_info = TRUE
+  Hill_order = 1,
+  save_beta_info = TRUE,
+  progressbar = TRUE
 )
 }
 \arguments{
@@ -44,7 +46,11 @@ biodivMapR_classif(
 
 \item{nb_samples_beta}{numeric. number of samples to compute beta diversity}
 
+\item{Hill_order}{numeric. hill order}
+
 \item{save_beta_info}{boolean. should Beta_info be saved?}
+
+\item{progressbar}{boolean. progressbar during process}
 }
 \value{
 diversity_maps_ground

@@ -4,12 +4,14 @@
 \alias{define_grid}
 \title{define a grid over a raster}
 \usage{
-define_grid(raster_path, cellsize)
+define_grid(raster_path, cellsize, output_path = NULL)
 }
 \arguments{
 \item{raster_path}{character. path for raster}
 
 \item{cellsize}{numeric. size of grid cell}
+
+\item{output_path}{character. path for output grid}
 }
 \value{
 list
