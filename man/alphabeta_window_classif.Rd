@@ -12,7 +12,8 @@ alphabeta_window_classif(
   alpha_metrics,
   beta_metrics,
   pcelim = 0.02,
-  Hill_order = 1
+  Hill_order = 1,
+  diss_output = FALSE
 )
 }
 \arguments{
@@ -30,6 +31,8 @@ alphabeta_window_classif(
 \item{pcelim}{numeric. min proportion of pixels to consider spectral species}
 
 \item{Hill_order}{numeric. Hill order}
+
+\item{diss_output}{boolean. should dissimilarity matrix provided as output?}
 }
 \value{
 list of alpha and beta diversity metrics

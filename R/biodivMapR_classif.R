@@ -43,7 +43,8 @@ biodivMapR_classif <- function(
   message('produce grid')
   res_raster <- window_size*terra::res(input_rast)[1]
   grid_plot <- define_grid(raster_path = input_raster_path,
-                           cellsize = res_raster)
+                           cellsize = res_raster,
+                           output_path = output_dir)
   plots <- grid_plot$plots
   # read grid and add cell ID
   grid <- terra::vect(grid_plot$aoi_grid_path)
@@ -127,33 +128,38 @@ biodivMapR_classif <- function(
   split_sf <- split_sf[1:length(grid)]
   grid_subset <- split(grid_sf, split_sf)
 
-  # compute alpha and beta diversity on image subsets
-  ab_subset <- function(grid_subset, input_rast, input_mask, output_rast,
-                        nb_clusters, Beta_info, alpha_metrics, beta_metrics,
-                        Hill_order = 1, pcelim, p = NULL){
-    extracted_val <- exactextractr::exact_extract(x = output_rast,
-                                                  y = grid_subset,
-                                                  include_cell = TRUE,
-                                                  progress = FALSE)
-    # extract information to get alpha and beta diversity metrics
-    samples <- exactextractr::exact_extract(x = input_rast, y = grid_subset,
-                                            progress = FALSE)
-    mask_sub <- exactextractr::exact_extract(x = input_mask, y = grid_subset,
-                                             progress = FALSE)
-    samples <- mapply(samples = samples, mask_sub = mask_sub,
-                      FUN = function(samples, mask_sub){
-                        samples <- samples[which(mask_sub$value==1), ]},
-                      SIMPLIFY = FALSE)
-    samples <- lapply(X = samples, '[[', 'value')
-    alphabeta <- alphabeta_window_classif(SSwindow = samples,
-                                          nb_clusters = nb_clusters,
-                                          Beta_info = Beta_info,
-                                          alpha_metrics = alpha_metrics,
-                                          beta_metrics = beta_metrics,
-                                          Hill_order = Hill_order, pcelim = pcelim)
-    if (!is.null(p)) p()
-    return(list('extracted_val' = extracted_val, 'alphabeta' = alphabeta))
-  }
+  # # compute alpha and beta diversity on classification image subset
+  # ab_subset <- function(grid_subset, input_rast, input_mask, output_rast = NULL,
+  #                       nb_clusters, Beta_info, alpha_metrics, beta_metrics,
+  #                       Hill_order = 1, pcelim, p = NULL){
+  #
+  #   extracted_val <- NULL
+  #   if (!is.null(output_rast))
+  #     extracted_val <- exactextractr::exact_extract(x = output_rast,
+  #                                                   y = grid_subset,
+  #                                                   include_cell = TRUE,
+  #                                                   progress = FALSE)
+  #   # extract information to get alpha and beta diversity metrics
+  #   samples <- exactextractr::exact_extract(x = input_rast, y = grid_subset,
+  #                                           progress = FALSE)
+  #   if (!is.null(input_mask)){
+  #     mask_sub <- exactextractr::exact_extract(x = input_mask, y = grid_subset,
+  #                                              progress = FALSE)
+  #     samples <- mapply(samples = samples, mask_sub = mask_sub,
+  #                       FUN = function(samples, mask_sub){
+  #                         samples <- samples[which(mask_sub$value==1), ]},
+  #                       SIMPLIFY = FALSE)
+  #   }
+  #   samples <- lapply(X = samples, '[[', 'value')
+  #   alphabeta <- alphabeta_window_classif(SSwindow = samples,
+  #                                         nb_clusters = nb_clusters,
+  #                                         Beta_info = Beta_info,
+  #                                         alpha_metrics = alpha_metrics,
+  #                                         beta_metrics = beta_metrics,
+  #                                         Hill_order = Hill_order, pcelim = pcelim)
+  #   if (!is.null(p)) p()
+  #   return(list('extracted_val' = extracted_val, 'alphabeta' = alphabeta))
+  # }
 
 
   if (nbCPU>1){

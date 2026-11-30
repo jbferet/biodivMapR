@@ -9,13 +9,14 @@
 #' @param beta_metrics list. beta diversity metrics
 #' @param pcelim numeric. min proportion of pixels to consider spectral species
 #' @param Hill_order numeric. Hill order
+#' @param diss_output boolean. should dissimilarity matrix provided as output?
 #'
 #' @return list of alpha and beta diversity metrics
 #' @export
 
 alphabeta_window_classif <- function(SSwindow, nb_clusters, Beta_info = NULL,
                                      alpha_metrics, beta_metrics, pcelim = 0.02,
-                                     Hill_order = 1){
+                                     Hill_order = 1, diss_output = FALSE){
   # get spectral species distribution from individual pixels within a window
   ssd <- lapply(X = SSwindow,FUN = table)
   # get ALPHA diversity
@@ -37,6 +38,15 @@ alphabeta_window_classif <- function(SSwindow, nb_clusters, Beta_info = NULL,
                            FUN = compute_dissimilarity,
                            B = Beta_info$ssd,
                            beta_metrics = beta_metrics)
+
+    mat_diss_subset <- NULL
+    if (diss_output){
+      ssd_subset <- do.call(rbind, args = ssd_full)
+      mat_diss_subset <- compute_dissimilarity(A = ssd_subset,
+                                               B = ssd_subset,
+                                               beta_metrics = beta_metrics)
+    }
+
     pcoa_diss <- list()
     for (beta in beta_metrics){
       mat_diss_ind <- lapply(X = mat_diss_all, FUN = '[[', beta)
@@ -66,6 +76,12 @@ alphabeta_window_classif <- function(SSwindow, nb_clusters, Beta_info = NULL,
               'pcoa_simpson_diss' = pcoa_diss[['simpson_diss']],
               'pcoa_jaccard' = pcoa_diss[['jaccard']],
               'pcoa_jaccardturn' = pcoa_diss[['jaccardturn']],
-              'pcoa_sorensen' = pcoa_diss[['sorensen']]))
+              'pcoa_sorensen' = pcoa_diss[['sorensen']],
+              'diss_bray' = mat_diss_subset[['bray']],
+              'diss_brayturn' = mat_diss_subset[['brayturn']],
+              'diss_simpson_diss' = mat_diss_subset[['simpson_diss']],
+              'diss_jaccard' = mat_diss_subset[['jaccard']],
+              'diss_jaccardturn' = mat_diss_subset[['jaccardturn']],
+              'diss_sorensen' = mat_diss_subset[['sorensen']]))
   # 'PCoA_BC' = pcoa_bc))
 }
