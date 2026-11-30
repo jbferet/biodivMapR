@@ -1,3 +1,11 @@
+# biodivMapR v3.2.6
+## change
+- updated test data
+- updated 'biodivMapR_classif'
+
+## fix
+- fixed 'alphabeta_chunk' when beta metric not defined in Beta_inf is requested
+
 # biodivMapR v3.2.5
 ## fix
 - corrected bugs in 'alphabeta_window_sdm' : normalization by sum SDM probability unwanted

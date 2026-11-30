@@ -25,11 +25,6 @@ get_raster_diversity_mw <- function(
     beta_metrics = 'bray', fd_metrics = NULL, window_size, maxRows = NULL,
     pcelim = 0.02, nbCPU = 1, min_sun = 0.25){
 
-  if (!is.null(fd_metrics)){
-    message('functional diversity metrics are not too computationally intensive for moving windows')
-    message('setting fd_metrics = FALSE')
-    fd_metrics <- FALSE
-  }
 
   # prepare to read input raster data
   r_in <- list()
@@ -145,6 +140,36 @@ get_raster_diversity_mw <- function(
               pcoa_raster[[beta]][[i]][j,] <- pcoa_diss[,i]
           }
         }
+
+
+        # if (nbCPU>1) {
+        #   cl <- parallel::makeCluster(nbCPU)
+        #   parallel::clusterEvalQ(cl, {library(biodivMapR)})
+        #   with(plan("cluster", workers = cl), local = TRUE)
+        #   funct <- future.apply::future_lapply
+        #   future.seed = TRUE
+        # } else {
+        #   funct <- lapply
+        #   future.seed = NULL
+        # }
+        #
+        # if (!is.null(fd_metrics)){
+        #   input_data <- cbind(center_reduce(x = inputdata[selected_bands],
+        #                                     m = Kmeans_info$MinVal,
+        #                                     sig = Kmeans_info$Range),
+        #                       'win_ID' = inputdata$win_ID)
+        #   windows_per_CPU <- split_chunk(input_data, nbCPU)
+        #   funct_idx_cpu <- funct(X = windows_per_CPU$SSwindow_perCPU,
+        #                          FUN = functional_window_list,
+        #                          fd_metrics = fd_metrics,
+        #                          future.seed = future.seed)
+        # }
+        # if (nbCPU>1) {
+        #   parallel::stopCluster(cl)
+        #   plan(sequential)
+        # }
+
+
       }
     }
   }

@@ -15,8 +15,10 @@ biodivMapR_classif(
   beta_metrics = c("bray", "brayturn", "simpson_diss", "sorensen", "jaccard",
     "jaccardturn"),
   pcelim = 0.02,
+  minsun = 0.5,
   compute_beta = TRUE,
-  nb_samples_beta = 1000
+  nb_samples_beta = 1000,
+  save_beta_info = TRUE
 )
 }
 \arguments{
@@ -36,9 +38,13 @@ biodivMapR_classif(
 
 \item{pcelim}{numeric. minimum proportion of pixels to consider spectral species}
 
+\item{minsun}{numeric. minimum proportion of sunlit pixels in windows}
+
 \item{compute_beta}{boolean. set TRUE if beta is to be computed}
 
 \item{nb_samples_beta}{numeric. number of samples to compute beta diversity}
+
+\item{save_beta_info}{boolean. should Beta_info be saved?}
 }
 \value{
 diversity_maps_ground

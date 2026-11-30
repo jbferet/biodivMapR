@@ -2,8 +2,8 @@ test_that("validation", {
 
   library(sf)
   library(terra)
-  input_raster_path <- list('CCCI' = system.file("extdata", "RASTER/CCCI.tif", package="biodivMapR"),
-                            'NDVI' = system.file("extdata", "RASTER/NDVI.tif", package="biodivMapR"))
+  input_raster_path <- list('CCCI' = system.file("extdata", "RASTER/CCCI.tiff", package="biodivMapR"),
+                            'NDVI' = system.file("extdata", "RASTER/NDVI.tiff", package="biodivMapR"))
   window_size <- 10
   input_raster_path_tmp <- system.file("extdata", "RASTER/spectral_species.tiff", package="biodivMapR")
   alpha_metrics <- c('richness', 'shannon', 'simpson', 'hill')

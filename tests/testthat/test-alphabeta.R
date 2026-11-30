@@ -1,7 +1,7 @@
 test_that("diversity_maps", {
   library(terra)
-  input_raster_path <- list('CCCI' = system.file("extdata", "RASTER/CCCI.tif", package="biodivMapR"),
-                            'NDVI' = system.file("extdata", "RASTER/NDVI.tif", package="biodivMapR"))
+  input_raster_path <- list('CCCI' = system.file("extdata", "RASTER/CCCI.tiff", package="biodivMapR"),
+                            'NDVI' = system.file("extdata", "RASTER/NDVI.tiff", package="biodivMapR"))
   set.seed(123)
   window_size <- 10
   alpha_metrics <- c('richness', 'shannon', 'simpson', 'hill')

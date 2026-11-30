@@ -166,6 +166,8 @@ get_diversity_from_plots <- function(
   }
 
   if (getBeta){
+    message('Compute beta diversity from vector plot network')
+
     # compute BC matrix from spectral species
     SSValid_win <- SSValid %>% group_split(win_ID, .keep = FALSE)
     # spectral species distribution

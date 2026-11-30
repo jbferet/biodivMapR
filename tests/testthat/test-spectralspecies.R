@@ -4,8 +4,8 @@ test_that("spectral_species_maps", {
   library(terra)
   set.seed(123)
   output_dir <- './'
-  path_si <- list('CCCI' = system.file("extdata", "RASTER/CCCI.tif", package="biodivMapR"),
-                  'NDVI' = system.file("extdata", "RASTER/NDVI.tif", package="biodivMapR"))
+  path_si <- list('CCCI' = system.file("extdata", "RASTER/CCCI.tiff", package="biodivMapR"),
+                  'NDVI' = system.file("extdata", "RASTER/NDVI.tiff", package="biodivMapR"))
   options <- set_options_biodivMapR(fun = 'spectral_species_full')
   options$nb_samples_alpha <- 10000
   spectral_species_full(input_raster_path = path_si,

@@ -74,18 +74,22 @@ alphabeta_chunk <- function(
     for (beta in beta_metrics){
       mat_diss_ind <- lapply(X = mat_diss_all, FUN = '[[', beta)
       mean_mat_diss <- Reduce('+', mat_diss_ind)/nb_iter
-      if (!is.null(Beta_info$beta_pco))
+      if (!is.null(Beta_info$beta_pco[[beta]])){
         pcoa_diss[[beta]] <- compute_nn_from_ordination(
           mat_bc = mean_mat_diss,
           knn = 3,
           pcoa_train = Beta_info$beta_pco[[beta]]$points)
+      } else {
+        pcoa_diss[[beta]] <- NULL
+        message(paste0(beta, ' is not defined in Beta_info'))
+        message('please re-run biodivMapR and include it in beta_metrics')
+      }
       if (diss_output)
         mat_diss[[beta]] <- mean_mat_diss
     }
   }
   if (!is.null(p))
     p()
-
 
   list_output <- list('richness_mean' = alpha_mean$Richness,
                       'richness_sd' = alpha_sd$Richness,
