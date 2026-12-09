@@ -39,13 +39,6 @@ sample_from_plots_beta <- function(feature_dir, list_features, plot_names,
     feat_list <- c(list_features, 'mask')
   }
 
-      samples_beta_terra <- get_plots_from_tiles(
-                                   plotID = plot_names, 
-                                   plots2sel = plots2sel,
-                                   listfiles = listfiles,
-                                   feat_list = feat_list,
-                                   window_size = window_size,
-                                   p = p)
   # extract samples
   if (nbCPU==1){
     progressr::handlers("cli")
