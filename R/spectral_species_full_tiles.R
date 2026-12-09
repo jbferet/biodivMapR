@@ -54,7 +54,7 @@ spectral_species_full_tiles <- function(feature_dir, list_features,
   gc()
   # check which masks exist and discard plots with no masks
   ID_aoi <- mask_path_list$tile_exists
-  plot_names <- plot_names[ID_aoi]
+  plot_names <- ID_aoi
   # set default path for Kmeans_info and Beta_info
   if (is.null(Kmeans_path))
     Kmeans_path <- file.path(output_dir, 'Kmeans_info.RData')
