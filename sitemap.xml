@@ -13,6 +13,7 @@
 <url><loc>/news/index.html</loc></url>
 <url><loc>/reference/IQR_SpatRaster.html</loc></url>
 <url><loc>/reference/IQR_outliers.html</loc></url>
+<url><loc>/reference/ab_subset.html</loc></url>
 <url><loc>/reference/alpha_metrics_sfs.html</loc></url>
 <url><loc>/reference/alphabeta_chunk.html</loc></url>
 <url><loc>/reference/alphabeta_window.html</loc></url>
@@ -30,6 +31,7 @@
 <url><loc>/reference/biodivMapR.html</loc></url>
 <url><loc>/reference/biodivMapR_chunk.html</loc></url>
 <url><loc>/reference/biodivMapR_classif.html</loc></url>
+<url><loc>/reference/biodivMapR_classif_v0.html</loc></url>
 <url><loc>/reference/biodivMapR_opt_clusters.html</loc></url>
 <url><loc>/reference/biodivMapR_sample.html</loc></url>
 <url><loc>/reference/biodivMapR_sdm.html</loc></url>
@@ -78,6 +80,7 @@
 <url><loc>/reference/get_cluster_list.html</loc></url>
 <url><loc>/reference/get_date.html</loc></url>
 <url><loc>/reference/get_diversity_from_plots.html</loc></url>
+<url><loc>/reference/get_diversity_from_plots_classif.html</loc></url>
 <url><loc>/reference/get_diversity_from_plots_cluster.html</loc></url>
 <url><loc>/reference/get_functional_diversity.html</loc></url>
 <url><loc>/reference/get_image_bands.html</loc></url>
