@@ -88,18 +88,18 @@ jobs:
 
       - name: "[Stage] [macOS] Install libgit2"
         if: runner.os == 'macOS'
-        run: brew install libgit2 libuv 
+        run: brew install libgit2 libuv udunits
 
       - name: "[Stage] [macOS] Install gettext"
         if: runner.os == 'macOS'
-        run: brew install gettext 
-        
+        run: brew install gettext
+
       - name: Set gettext environment variables
         if: runner.os == 'macOS'
         run: |
           echo 'CFLAGS=-I/opt/homebrew/include' >> $GITHUB_ENV
           echo 'LDFLAGS=-L/opt/homebrew/lib' >> $GITHUB_ENV
-          
+
       - name: Install dependencies
         if: runner.os == 'macOS'
         run: Rscript -e 'install.packages(c("data.table"), repos = "https://cloud.r-project.org/")'
@@ -124,7 +124,7 @@ jobs:
 
       - name: "[Stage] [Windows] Install system libs for terra"
         if: runner.os == 'Windows'
-        run: 
+        run:
             # from https://github.com/r-spatial/sf/blob/main/.github/workflows/tic.yml
             # maybe not necessary anymore as package terra is installed from binary
             # rm '/usr/local/bin/gfortran'
