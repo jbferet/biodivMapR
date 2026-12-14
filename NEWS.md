@@ -5,6 +5,7 @@
 
 ## fix
 - fixed 'alphabeta_chunk' when beta metric not defined in Beta_inf is requested
+- fixed 'spectral_species_full_tiles' relatd to v3.2.1 following suggestion from @simonbonnefoy
 
 # biodivMapR v3.2.5
 ## fix
